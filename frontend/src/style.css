@@ -1,0 +1,191 @@
+:root {
+  --brand-royal: #1e3a8a;
+  --brand-verdigris: #0f6b6e;
+  --brand-champagne: #9e7428;
+
+  --surface: #f8f9fc;
+  --surface-low: #f2f3f6;
+  --surface-container: #edeef1;
+  --surface-high: #e7e8eb;
+  --surface-lowest: #ffffff;
+
+  --on-surface: #191c1e;
+  --on-surface-variant: #444651;
+  --outline: #757682;
+  --outline-variant: #c5c5d3;
+
+  --primary: #00236f;
+  --on-primary: #ffffff;
+  --primary-container: #1e3a8a;
+  --on-primary-container: #90a8ff;
+
+  --user-bubble-bg: #00236f;
+  --user-bubble-text: #ffffff;
+
+  --secondary: #0a696c;
+  --secondary-container: #a3f0f3;
+  --on-secondary-container: #176f72;
+
+  --tertiary: #3b2600;
+  --tertiary-container: #573b00;
+  --on-tertiary-container: #d4a454;
+
+  --error-bg: #ffdad6;
+  --error-text: #93000a;
+  --error-border: #ffb4ab;
+
+  --code-bg: #111416;
+  --code-header-bg: #1d2022;
+  --code-text: #f0f1f4;
+
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root.dark {
+  --surface: #111416;
+  --surface-low: #191c1e;
+  --surface-container: #1d2022;
+  --surface-high: #282a2d;
+  --surface-lowest: #0c0f11;
+
+  --on-surface: #e1e2e5;
+  --on-surface-variant: #c5c5d3;
+  --outline: #8f909d;
+  --outline-variant: #444651;
+
+  --primary: #b6c4ff;
+  --on-primary: #05297a;
+  --primary-container: #1e3a8a;
+  --on-primary-container: #90a8ff;
+
+  --user-bubble-bg: #1e3a8a;
+  --user-bubble-text: #e1e2e5;
+
+  --secondary: #87d3d6;
+  --secondary-container: #006467;
+  --on-secondary-container: #91dee1;
+
+  --tertiary: #f1be6b;
+  --tertiary-container: #573b00;
+  --on-tertiary-container: #d4a454;
+
+  --error-bg: #93000a;
+  --error-text: #ffdad6;
+  --error-border: #ffb4ab;
+
+  --code-bg: #0c0f11;
+  --code-header-bg: #1d2022;
+  --code-text: #e1e2e5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  background-color: var(--surface);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+}
+
+::selection {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* Custom themed scrollbars across light and dark modes */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}
+
+/* Remove native browser number spinners so numeric inputs stay consistent */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Custom themed checkbox (for future toggles & controls) */
+input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--outline);
+  background: var(--surface-lowest);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 100ms ease-out, border-color 100ms ease-out;
+}
+
+input[type='checkbox']::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 100ms ease-out;
+  box-shadow: inset 1em 1em var(--on-primary);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type='checkbox']:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+input[type='checkbox']:checked::before {
+  transform: scale(1);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
